@@ -17,10 +17,10 @@ The first setup should deliver fast results and working files. I will integrate 
    a) One part only for the I2C function itself
    b) One part as interface between sensor and I2C function. Takes register as input and returns its content.
    c) Main logic
-2. Use both sensor addresses 0x76 and 0x77 for the initial scan. Some pre-assembled devices as the one sold by Seengreat (at least in my test) use a configuration that results in register address 0x77 for the chip ID to be present. Mentioned in the (official datasheet)[https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf] p. 32 and p. 33.
+2. Use both sensor addresses 0x76 and 0x77 for the initial scan. Some pre-assembled devices as the one sold by Seengreat (at least in my test) use a configuration that results in register address 0x77 for the chip ID to be present. Mentioned in the [official datasheet](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf) p. 32 and p. 33.
 3. Display T, p, rH on laptop via UART. Forced mode, one measurement per minute, 1 x oversampling
 4. Add pictures of travel setup and project progression.
-5. Figure out how to pack the setup in a water proof environment for monitoring room climate in bathrooms use. According to German law electric devices installed in bathrooms need to be sufficiently protected (source)[https://www.lsw-netz.de/fileadmin/user_upload/lsw-netz/Partner/TAB-Fachveranstaltung/17.11.2025/Neue_VDE-Bestimmungen_2025_–_Übersicht_und_Erläuterungen.pdf#page=53].
+5. Figure out how to pack the setup in a water proof environment for monitoring room climate in bathrooms use. According to German law electric devices installed in bathrooms need to be sufficiently protected [source in German](https://www.lsw-netz.de/fileadmin/user_upload/lsw-netz/Partner/TAB-Fachveranstaltung/17.11.2025/Neue_VDE-Bestimmungen_2025_–_Übersicht_und_Erläuterungen.pdf#page=53).
 6. Add folder and pictures for potential school experiment (melting ice in summer) and ask for input from Physics teachers.
 7. Add data saving mechanism (SD card)
 
