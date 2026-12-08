@@ -30,6 +30,13 @@ static const char *TAG = "BME280";
 #define BME280_WHO_AM_I_REG_ADDR   0xD0
 #define BME280_EXPECTED_CHIP_ID    0x60
 
+
+// Macros for testing the first implementation of the bme280_write function
+// Chose a register where writing to is intended and does not cause harm
+// Read register value first, write to it, read again
+
+#define BME280_CTRL_HUM_REG_ADDR    0xF2 // use a register where writing is allowed without causing damage
+
 /**
  * @brief Read a sequence of bytes from BME280 registers.
  */
@@ -47,6 +54,15 @@ static esp_err_t bme280_register_read(
         len,
         I2C_MASTER_TIMEOUT_MS
     );
+}
+
+/**
+ * @brief Write a single byte to a BME280 sensor register
+ */
+static esp_err_t bme280_register_write(i2c_master_dev_handle_t dev_handle, uint8_t reg_addr, uint8_t data)
+{
+    uint8_t write_buf[2] = {reg_addr, data};
+    return i2c_master_transmit(dev_handle, write_buf, sizeof(write_buf), I2C_MASTER_TIMEOUT_MS);
 }
 
 /**
@@ -86,6 +102,7 @@ static void i2c_master_init(
 void app_main(void)
 {
     uint8_t chip_id;
+    uint8_t content_control_hum;
 
     i2c_master_bus_handle_t bus_handle;
     i2c_master_dev_handle_t dev_handle;
@@ -104,9 +121,37 @@ void app_main(void)
 
     if (chip_id == BME280_EXPECTED_CHIP_ID) {
         ESP_LOGI(TAG, "BME280 detected");
+
+        
     } else {
         ESP_LOGE(TAG, "Unexpected chip ID: 0x%02X", chip_id);
     }
+
+    ESP_ERROR_CHECK(bme280_register_read(
+        dev_handle,
+        BME280_CTRL_HUM_REG_ADDR,
+        &content_control_hum,
+        1
+    ));
+
+    ESP_LOGI(TAG, "Content CTRL_HUM before writing : 0x%02X", content_control_hum);
+    
+    ESP_ERROR_CHECK(bme280_register_write(
+        dev_handle,
+        BME280_CTRL_HUM_REG_ADDR,
+        0x01
+    ));
+
+    ESP_ERROR_CHECK(bme280_register_read(
+        dev_handle,
+        BME280_CTRL_HUM_REG_ADDR,
+        &content_control_hum,
+        1
+    ));
+
+    ESP_LOGI(TAG, "Content CTRL_HUM after writing : 0x%02X", content_control_hum);
+    
+
 
     ESP_ERROR_CHECK(i2c_master_bus_rm_device(dev_handle));
     ESP_ERROR_CHECK(i2c_del_master_bus(bus_handle));
