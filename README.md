@@ -1,5 +1,7 @@
 # ESP32_BME280_Integration
-Should become a driver to connect Bosch's BME280 temperature, humidity and pressure sensor to the ESP32 microcontroller platform
+The current firmware reads the BME280 chip ID over I²C on an ESP32-S3, writes to the humidity control register, and logs its value before and after the write. The next step is to connect these register operations to Bosch’s SensorAPI for temperature, pressure, and humidity measurements.
+
+![ESP32-S3 with BME280 sensor on breadboard](pictures_setup/V2_current_setup/1000023512.jpg)
 
 ## Usage (short)
 
