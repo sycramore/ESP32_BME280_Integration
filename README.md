@@ -1,5 +1,45 @@
 # ESP32_BME280_Integration
-A driver to connect Bosch's BME280 temperature, humidity and pressure sensor to the ESP32 microcontroller platform
+Should become a driver to connect Bosch's BME280 temperature, humidity and pressure sensor to the ESP32 microcontroller platform
+
+## Usage (short)
+
+Clone or download repo, open terminal within the repository folder and execute
+
+```c
+idf.py build flash monitor
+```
+
+## Usage (long)
+
+Clone or download repo, open terminal within the repository folder, activate environment for ESP-IDF with 'get-idf'.
+
+### Set target platform (tested on ESP32-S3)
+```c
+idf.py set-target esp32s3
+```
+
+### Build
+
+```c
+idf.py build > report.txt
+```
+ with output during and after execution in 'report.txt' 
+```c
+idf.py build
+```
+
+if you prefer the report on screen
+
+### Flash and monitor
+
+```c
+idf.py flash monitor
+```
+
+
+
+
+
 
 ## Used files
 
