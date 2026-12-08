@@ -39,7 +39,9 @@ idf.py flash monitor
 ```
 
 
+### Expected terminal output
 
+![Expected terminal output](./Expected_terminal_output.png)
 
 
 
