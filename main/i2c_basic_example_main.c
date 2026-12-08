@@ -121,13 +121,7 @@ void app_main(void)
 
     if (chip_id == BME280_EXPECTED_CHIP_ID) {
         ESP_LOGI(TAG, "BME280 detected");
-
-        
-    } else {
-        ESP_LOGE(TAG, "Unexpected chip ID: 0x%02X", chip_id);
-    }
-
-    ESP_ERROR_CHECK(bme280_register_read(
+            ESP_ERROR_CHECK(bme280_register_read(
         dev_handle,
         BME280_CTRL_HUM_REG_ADDR,
         &content_control_hum,
@@ -151,6 +145,12 @@ void app_main(void)
 
     ESP_LOGI(TAG, "Content CTRL_HUM after writing : 0x%02X", content_control_hum);
     
+        
+    } else {
+        ESP_LOGE(TAG, "Unexpected chip ID: 0x%02X", chip_id);
+    }
+
+
 
 
     ESP_ERROR_CHECK(i2c_master_bus_rm_device(dev_handle));
